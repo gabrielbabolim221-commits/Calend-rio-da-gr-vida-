@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<title>✨ Gravidez Completa - Dieta Avançada + Evolução do Bebê ✨</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', 'Quicksand', 'Poppins', system-ui, sans-serif;
+    }
+
+    body {
+        transition: background 0.8s ease;
+        min-height: 100vh;
+        position: relative;
+    }
+    body.bg-menina { background: linear-gradient(145deg, #ffe6f0 0%, #ffd9e8 100%); }
+    body.bg-menino { background: linear-gradient(145deg, #e0f0ff 0%, #cce4ff 100%); }
+    body.bg-surpresa { background: linear-gradient(145deg, #f3e6ff 0%, #f0d9ff 100%); }
+
+    .animated-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        pointer-events: none;
+        overflow: hidden;
+    }
+    .floating-element {
+        position: absolute;
+        bottom: -50px;
+        font-size: 2rem;
+        opacity: 0.5;
+        animation: floatUp 8s infinite ease-in;
+        user-select: none;
+        pointer-events: none;
+    }
+    @keyframes floatUp {
+        0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+        10% { opacity: 0.5; }
+        90% { opacity: 0.5; }
+        100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-6px); } 100% { transform: translateY(0px); } }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulseMic { 0% { box-shadow: 0 0 0 0 rgba(255, 79, 129, 0.6); } 70% { box-shadow: 0 0 0 15px rgba(255, 79, 129, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 79, 129, 0); } }
+
+    header {
+        background: linear-gradient(120deg, #ff9aae, #ff7eb3, #ff5e8e);
+        color: white;
+        padding: 32px 20px;
+        text-align: center;
+        border-radius: 0 0 40px 40px;
+        box-shadow: 0 12px 25px rgba(255, 94, 142, 0.3);
+        position: relative;
+        z-index: 2;
+    }
+    header h1 { font-size: 1.8rem; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    .container { width: 95%; max-width: 1300px; margin: 30px auto; padding: 0 12px; position: relative; z-index: 2; }
+    .card { background: rgba(255, 255, 255, 0.96); border-radius: 32px; padding: 24px; margin-bottom: 28px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08); border: 1px solid rgba(255, 126, 165, 0.3); animation: fadeSlideUp 0.4s ease-out; transition: all 0.3s; }
+    h2, h3 { color: #d43f6b; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; border-left: 5px solid #ff7eb3; padding-left: 15px; }
+    input, textarea, select { width: 100%; padding: 14px 16px; margin: 8px 0 12px; border-radius: 28px; border: 1.5px solid #ffe0e8; background: #fffafc; font-size: 1rem; }
+    textarea { border-radius: 24px; resize: vertical; }
+    button { background: linear-gradient(95deg, #ff6f96, #ff4f81); border: none; color: white; padding: 12px 24px; border-radius: 40px; font-weight: bold; font-size: 1rem; cursor: pointer; transition: 0.2s; margin-top: 10px; box-shadow: 0 5px 12px #ff8aac77; display: inline-flex; align-items: center; gap: 8px; }
+    button:hover { transform: scale(1.02); background: linear-gradient(95deg, #ff5a85, #ff3c6f); }
+    .mic-btn { background: #ff8aa8; border-radius: 50px; padding: 12px 20px; animation: pulseMic 1.8s infinite; }
+    .mic-btn.recording { background: #ff3366; animation: pulseMic 0.8s infinite; }
+
+    .result-box, .symptom-answer { background: #ffecf0; padding: 18px; border-radius: 28px; margin-top: 18px; font-weight: 500; text-align: left; }
+    .diet-plan { background: linear-gradient(135deg, #e8f4f8, #d4eef5); border-left: 6px solid #ff7eb3; padding: 20px; border-radius: 28px; margin-top: 18px; }
+    .diet-section { margin-bottom: 20px; padding: 12px; background: rgba(255,255,240,0.7); border-radius: 24px; }
+    .diet-section h4 { color: #c93a62; margin-bottom: 10px; font-size: 1.2rem; }
+
+    .baby-evolution { background: linear-gradient(135deg, #fff5f7, #ffeef3); border-radius: 36px; padding: 20px; margin-bottom: 28px; border: 2px solid #ffb7c5; }
+    .evolution-header { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+    .evolution-illustration { flex: 1; min-width: 200px; text-align: center; }
+    .evolution-illustration img { width: 100%; max-width: 280px; border-radius: 30px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); background: white; padding: 10px; transition: transform 0.3s; }
+    .evolution-info { flex: 2; min-width: 250px; }
+    .evolution-info h3 { color: #c93a62; font-size: 1.8rem; margin-bottom: 10px; border-left: none; padding-left: 0; }
+    .evolution-details { background: rgba(255,255,240,0.8); border-radius: 24px; padding: 15px; margin-top: 15px; }
+
+    .calendar { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; margin: 30px 0; }
+    .week-card { background: white; border-radius: 36px; overflow: hidden; transition: 0.25s; box-shadow: 0 18px 30px -8px rgba(0, 0, 0, 0.1); }
+    .week-card:hover { transform: translateY(-10px) scale(1.02); }
+    .week-card img { width: 100%; height: 200px; object-fit: cover; }
+    .week-content { padding: 20px; }
+    .week-content h3 { font-size: 1.5rem; margin-bottom: 12px; }
+    .reminder { background: #feeef3; padding: 12px; border-radius: 28px; font-size: 0.85rem; margin-top: 14px; border-left: 4px solid #ff9db6; }
+
+    .appointments-list, .diary-entries, .suggestions-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; max-height: 300px; overflow-y: auto; }
+    .appointment-item, .diary-item, .suggestion-item { background: #fff5f7; border-radius: 28px; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; border: 1px solid #ffe3ea; }
+    .gender-option { display: inline-flex; align-items: center; gap: 10px; background: #fef4f8; padding: 8px 20px; border-radius: 60px; cursor: pointer; margin-right: 12px; margin-bottom: 8px; border: 1px solid #ffcdda; }
+    .gender-option.selected { background: #ffd9e4; border-color: #ff6f96; }
+    .greeting-message { background: #ffecf2; border-radius: 38px; padding: 16px 22px; margin: 15px 0; text-align: center; font-weight: 500; animation: float 3s infinite ease-in-out; }
+    .flex-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    footer { text-align: center; padding: 28px; color: #a45c74; border-top: 2px dashed #ffbfcf; }
+    @media (max-width: 680px) { button { width: auto; } .evolution-header { flex-direction: column; } }
+</style>
+</head>
+<body class="bg-surpresa">
+<div class="animated-bg" id="animatedBg"></div>
+
+<header>
+    <h1>🤰✨ Guia Completo da Gestação - Dieta Avançada + Evolução do Bebê 🥗👶</h1>
+    <p>💕 Nutrição personalizada por trimestre, cardápios, dicas e muito mais 💕</p>
+</header>
+
+<div class="container">
+    <!-- Área mamãe -->
+    <div class="card">
+        <h2>🌸 Dados da Mamãe e Gestação 🌸</h2>
+        <label>📝 Seu nome:</label>
+        <input type="text" id="momName" placeholder="Ex: Ana" value="">
+        <label>📅 Data da última menstruação (DUM):</label>
+        <input type="date" id="dum" value="2025-02-10">
+        <div class="flex-row">
+            <div style="flex:1"><label>⚖️ Peso atual (kg):</label><input type="number" id="peso" step="0.1" placeholder="Ex: 65" value="65"></div>
+            <div style="flex:1"><label>📏 Altura (cm):</label><input type="number" id="altura" step="0.5" placeholder="Ex: 165" value="165"></div>
+        </div>
+        <button id="calcButton">💖 Calcular Semanas e Atualizar Tudo</button>
+        <div id="resultado" class="result-box">✨ Clique em calcular ✨</div>
+        <div id="interactiveMessage" class="greeting-message">🌟 A evolução do bebê e a dieta personalizada aparecerão abaixo 🌟</div>
+    </div>
+
+    <!-- EVOLUÇÃO DO BEBÊ -->
+    <div class="baby-evolution" id="babyEvolution">
+        <div class="evolution-header">
+            <div class="evolution-illustration" id="evolutionImage"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=400" alt="Bebê"></div>
+            <div class="evolution-info"><h3 id="evolutionWeekTitle">🌱 Semana 8</h3><div id="evolutionDescription" class="evolution-details"></div></div>
+        </div>
+    </div>
+
+    <!-- DIETA AVANÇADA E COMPLETA -->
+    <div class="card">
+        <h3>🥑 Plano Alimentar Personalizado - Nutrição Gestacional 🥦</h3>
+        <div id="dietPlan" class="diet-plan">💡 Preencha peso, altura e calcule as semanas para gerar seu plano alimentar completo.</div>
+        <p style="font-size:12px; margin-top:12px;">📚 Baseado em: Ministério da Saúde, Febrasgo, Organização Mundial da Saúde, Dietary Guidelines for Pregnancy (ACOG). Consulte sempre um nutricionista.</p>
+    </div>
+
+    <!-- Sexo e Nomes -->
+    <div class="card">
+        <h3>🧸 Sexo do Bebê (anima o fundo)</h3>
+        <div id="genderSelector"><div class="gender-option" data-gender="menina">👧 Menina</div><div class="gender-option" data-gender="menino">👦 Menino</div><div class="gender-option" data-gender="surpresa">🎁 Surpresa</div></div>
+        <button id="saveGenderBtn">💗 Guardar sexo</button>
+        <div id="genderDisplay" style="margin-top:12px;font-weight:bold;background:#f4e2e9;border-radius:30px;padding:8px 12px;"></div>
+        <div style="margin-top:20px; border-top:2px solid #ffcdda; padding-top:20px;"><h3>💭 Sugestões de Nomes</h3><div class="flex-row"><input type="text" id="newSuggestionInput" placeholder="Ex: Sofia..." style="flex:2;"><button id="addSuggestionBtn">➕ Adicionar</button></div><div id="suggestionsList" class="suggestions-list"></div></div>
+        <div style="margin-top:20px; background:#fff0f5; border-radius:32px; padding:16px;"><h3>🌟 Nome Escolhido</h3><div class="flex-row"><input type="text" id="chosenNameInput" placeholder="Digite o nome..." style="flex:2;"><button id="saveChosenNameBtn">💖 Escolher</button></div><div id="chosenNameDisplay" style="background:#ffeef3; border-radius:28px; padding:16px; margin-top:12px; text-align:center;"></div></div>
+    </div>
+
+    <!-- DIÁRIO -->
+    <div class="card"><h3>📖 Diário Emocional (digite ou fale)</h3><textarea id="diaryText" rows="3" placeholder="Como você está se sentindo hoje?"></textarea><div class="flex-row"><button id="saveDiaryBtn">💾 Salvar</button><button id="voiceDiaryBtn" class="mic-btn">🎤 Falar</button></div><div id="diaryStatus"></div><div id="diaryEntries" class="diary-entries"></div></div>
+
+    <!-- DÚVIDAS -->
+    <div class="card"><h3>🩺 Dúvidas sobre sintomas (voz/texto)</h3><div class="flex-row"><input type="text" id="symptomQuestion" placeholder="Ex: dor nas costas?" style="flex:3;"><button id="askSymptomBtn">🔍 Pesquisar</button><button id="voiceSymptomBtn" class="mic-btn">🎤 Perguntar</button></div><div id="symptomAnswer" class="symptom-answer">💡 Respostas baseadas em diretrizes médicas</div></div>
+
+    <!-- Consultas -->
+    <div class="card"><h3>📅 Consultas com Lembretes</h3><div class="flex-row"><input type="text" id="consultaDesc" placeholder="Ex: Ultrassom..." style="flex:2;"><input type="date" id="consultaData" style="flex:1;"><input type="time" id="consultaHora" value="09:00" style="flex:0.8;"></div><div class="flex-row"><button id="addConsultaBtn">➕ Adicionar</button><button id="testNotifyBtn" style="background:#ff93af;">🔔 Testar</button></div><div id="appointmentsList" class="appointments-list"></div></div>
+
+    <!-- Calendário -->
+    <h2>🌼 Calendário da Gravidez</h2>
+    <div class="calendar" id="weekCalendar"></div>
+</div>
+<footer>💖 Nutrição avançada com cardápios completos por trimestre, necessidades calóricas, vitaminas e minerais essenciais para você e seu bebê!</footer>
+
+<script>
+    // EVOLUÇÃO DO BEBÊ
+    const babyDevelopment = {
+        4: { title: "Semana 4 🌟", img: "https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=400", desc: "Implantação no útero. Células se dividem rapidamente.", size: "0,2 cm", dev: "Formação do tubo neural." },
+        8: { title: "Semana 8 💓", img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=400", desc: "Coraçãozinho bate! Braços, pernas e dedos começam.", size: "1,6 cm", dev: "Cérebro em desenvolvimento." },
+        12: { title: "Semana 12 🩺", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=400", desc: "Movimenta braços e pernas. Órgãos formados.", size: "5-6 cm", dev: "Reflexos de sucção." },
+        16: { title: "Semana 16 🌸", img: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=400", desc: "Faz caretas. Genitália definida.", size: "12 cm", dev: "Sistema circulatório ativo." },
+        20: { title: "Semana 20 💓", img: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=400", desc: "Escuta sons externos. Cabelos aparecem.", size: "25 cm", dev: "Gordura começando." },
+        28: { title: "Semana 28 🤰", img: "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?q=80&w=400", desc: "Abre e fecha olhos. Movimentos fortes.", size: "37 cm", dev: "Memória se desenvolvendo." },
+        32: { title: "Semana 32 🌟", img: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=400", desc: "Ganha peso. Ossos mais duros.", size: "42 cm", dev: "Sistema imunológico." },
+        38: { title: "Semana 38 🎉", img: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=400", desc: "Pronto para nascer!", size: "49-51 cm", dev: "Pulmões maduros." }
+    };
+    function getBabyEvolution(semanas) { if(semanas<=5) return babyDevelopment[4]; if(semanas<=10) return babyDevelopment[8]; if(semanas<=14) return babyDevelopment[12]; if(semanas<=18) return babyDevelopment[16]; if(semanas<=24) return babyDevelopment[20]; if(semanas<=30) return babyDevelopment[28]; if(semanas<=35) return babyDevelopment[32]; return babyDevelopment[38]; }
+    function updateBabyEvolution(semanas) { const data = getBabyEvolution(semanas); document.getElementById("evolutionWeekTitle").innerHTML = data.title; document.getElementById("evolutionImage").innerHTML = `<img src="${data.img}" alt="Semana ${semanas}">`; document.getElementById("evolutionDescription").innerHTML = `<p>💗 ${data.desc}</p><p>📏 Tamanho: ${data.size}</p><p>🧬 ${data.dev}</p><p>📆 ${semanas} semana(s)</p>`; }
+
+    // DIETA AVANÇADA COMPLETA
+    function gerarDietaCompleta(semanas, peso, altura) {
+        if (!peso || !altura || semanas===undefined) return "Preencha todos os dados.";
+        const alturaM = altura/100;
+        const imc = peso / (alturaM * alturaM);
+        let trimestre = "", caloriasExtra = "", proteinas = "", vitaminas = "", cardapio = "", restricoes = "";
+        
+        if (semanas <= 13) {
+            trimestre = "1º Trimestre (0-13 semanas)";
+            caloriasExtra = "➕ Necessidade calórica: mesma da pré-gestação (~2200 kcal/dia) + 0 kcal extra";
+            proteinas = "🍗 Proteínas: 60-70g/dia (frango, ovos, leguminosas)";
+            vitaminas = "🧬 Nutrientes chave: Ácido fólico (400-600mcg/dia) - espinafre, brócolis, laranja; Vitamina B6 para náuseas.";
+            cardapio = "🍳 Café: Pão integral + queijo branco + mamão. Almoço: Arroz integral, feijão, frango grelhado, couve. Lanche: Iogurte com aveia. Jantar: Sopa de legumes com frango desfiado.";
+            restricoes = "🚫 Evite: alimentos crus (sushi, ovos crus), cafeína excessiva, bebidas alcoólicas.";
+        } else if (semanas <= 27) {
+            trimestre = "2º Trimestre (14-27 semanas)";
+            caloriasExtra = "➕ Necessidade calórica: +340 kcal/dia (total ~2540 kcal/dia)";
+            proteinas = "🍗 Proteínas: 70-80g/dia (aumentar carnes magras, peixes, ovos, leguminosas)";
+            vitaminas = "🧬 Nutrientes: Cálcio (1200mg/dia) - leite, iogurte, queijo; Ferro (27mg/dia) - carnes vermelhas, feijão, couve; Vitamina C para absorção do ferro.";
+            cardapio = "🥑 Café: Vitamina de banana + aveia + 1 ovo cozido. Almoço: Peixe assado com batata doce, brócolis e arroz. Lanche: Castanhas + maçã. Jantar: Omelete de espinafre com queijo, salada de folhas.";
+            restricoes = "🚫 Evite: peixes com alto mercúrio (atum, cavala), frituras, açúcar refinado.";
+        } else {
+            trimestre = "3º Trimestre (28-40+ semanas)";
+            caloriasExtra = "➕ Necessidade calórica: +450 kcal/dia (total ~2650 kcal/dia)";
+            proteinas = "🍗 Proteínas: 80-90g/dia (priorizar peixes ricos em ômega-3)";
+            vitaminas = "🧬 Nutrientes: Ômega-3 (sardinha, linhaça, nozes); Fibras (25-30g/dia) para evitar constipação; Magnésio para cãibras.";
+            cardapio = "🍌 Café: Mingau de aveia com leite, banana e chia. Almoço: Frango ao curry com quinoa e legumes refogados. Lanche: Iogurte natural + sementes de abóbora. Jantar: Sopa de lentilha com cenoura e abobrinha, torradas integrais.";
+            restricoes = "🚫 Evite: alimentos muito gordurosos, doces excessivos, refrigerantes. Controle o sal para evitar inchaço.";
+        }
+        
+        let classificacao = "", ajusteGanho = "";
+        if (imc < 18.5) { classificacao = "Abaixo do peso"; ajusteGanho = "📈 Ganho alvo: 12-18 kg. Refeições mais calóricas (abacate, pasta de amendoim, azeite)."; }
+        else if (imc < 25) { classificacao = "Peso normal"; ajusteGanho = "✅ Ganho alvo: 11-16 kg. Mantenha alimentação balanceada."; }
+        else if (imc < 30) { classificacao = "Sobrepeso"; ajusteGanho = "📉 Ganho alvo: 7-11 kg. Prefira carboidratos integrais, controle porções."; }
+        else { classificacao = "Obesidade"; ajusteGanho = "⚖️ Ganho alvo: 5-9 kg. Acompanhamento nutricional essencial, evite açúcar."; }
+        
+        return `
+            <div class="diet-section"><h4>📊 Seu Perfil</h4>🤰 ${semanas} semanas (${trimestre})<br>⚖️ Peso: ${peso}kg | Altura: ${altura}cm | IMC: ${imc.toFixed(1)} (${classificacao})<br>${ajusteGanho}</div>
+            <div class="diet-section"><h4>🔥 Necessidades Calóricas</h4>${caloriasExtra}<br>${proteinas}</div>
+            <div class="diet-section"><h4>💊 Vitaminas e Minerais Essenciais</h4>${vitaminas}<br>💧 Hidratação: 2,5 a 3 litros de água por dia (evita infecções urinárias e constipação).</div>
+            <div class="diet-section"><h4>🍽️ Cardápio Sugerido</h4>${cardapio}<br><strong>Lanches intermediários:</strong> Frutas, iogurte, castanhas, cenoura baby.</div>
+            <div class="diet-section"><h4>⚠️ Alimentos a Evitar</h4>${restricoes}<br>✔️ Prefira alimentos cozidos, bem lavados e grelhados.</div>
+            <div class="diet-section"><h4>🌙 Dicas Extras</h4>✨ Refeições fracionadas (6x/dia) evitam azia e enjoo. ✨ Suplementação de ferro e ácido fólico só com orientação médica. ✨ Atividade física leve (caminhada, ioga) sempre com liberação do obstetra.</div>
+        `;
+    }
+    function atualizarDieta(semanas) { const peso = parseFloat(document.getElementById("peso").value), altura = parseFloat(document.getElementById("altura").value); if(!peso || !altura) { document.getElementById("dietPlan").innerHTML = "💡 Informe peso e altura para gerar o plano alimentar completo."; return; } document.getElementById("dietPlan").innerHTML = gerarDietaCompleta(semanas, peso, altura); }
+
+    // ANIMAÇÃO FUNDO
+    function startFloatingAnimation(sexo) { animatedBgDiv.innerHTML = ""; let icons = [], bgClass = ""; if (sexo === "menina") { icons = ["❤️", "🌸", "💖"]; bgClass = "bg-menina"; } else if (sexo === "menino") { icons = ["⭐", "🌟", "💙"]; bgClass = "bg-menino"; } else { icons = ["🦋", "🌸", "💜"]; bgClass = "bg-surpresa"; } document.body.className = bgClass; for (let i=0;i<30;i++) { const el = document.createElement("div"); el.className = "floating-element"; el.innerHTML = icons[Math.floor(Math.random()*icons.length)]; el.style.fontSize = `${Math.random()*2+1}rem`; el.style.left = `${Math.random()*100}%`; el.style.animationDuration = `${Math.random()*8+6}s`; animatedBgDiv.appendChild(el); } }
+    function updateBackgroundByGender() { if (babyGender === "menina") startFloatingAnimation("menina"); else if (babyGender === "menino") startFloatingAnimation("menino"); else startFloatingAnimation("surpresa"); }
+
+    // NOTIFICAÇÕES E CRUDS (simplificadas)
+    let consultas = [], suggestions = [], diaryEntries = [], chosenBabyName = localStorage.getItem("chosenBabyName") || "", babyGender = localStorage.getItem("babyGender") || "", activeTimers = {};
+    let recognitionDiary = null, recognitionSymptom = null, isDiaryRecording = false, isSymptomRecording = false;
+    const animatedBgDiv = document.getElementById("animatedBg"), diaryEntriesDiv = document.getElementById("diaryEntries"), suggestionsListDiv = document.getElementById("suggestionsList"), appointmentsListDiv = document.getElementById("appointmentsList");
+    function sendNotification(title, message) { if ("Notification" in window && Notification.permission === "granted") new Notification(title, { body: message }); }
+    function requestNotificationPermission() { if ("Notification" in window && Notification.permission !== "granted" && Notification.permission !== "denied") Notification.requestPermission(); }
+    function scheduleNotification(consulta) { if (!consulta.data || !consulta.hora) return; const target = new Date(`${consulta.data}T${consulta.hora}:00`); if (target <= new Date()) return; if (activeTimers[consulta.id]) clearTimeout(activeTimers[consulta.id]); activeTimers[consulta.id] = setTimeout(() => sendNotification("🩺 Lembrete", `Consulta: ${consulta.desc} às ${consulta.hora}`), target.getTime() - Date.now()); }
+    function saveConsultas() { localStorage.setItem("consultasGravidez", JSON.stringify(consultas)); renderConsultas(); Object.values(activeTimers).forEach(clearTimeout); activeTimers={}; consultas.forEach(scheduleNotification); }
+    function loadConsultas() { const s = localStorage.getItem("consultasGravidez"); consultas = s ? JSON.parse(s) : []; renderConsultas(); consultas.forEach(scheduleNotification); }
+    function addConsulta(desc, data, hora) { if (!desc || !data || !hora) return false; consultas.push({ id: Date.now(), desc, data, hora }); saveConsultas(); return true; }
+    function deleteConsulta(id) { consultas = consultas.filter(c => c.id !== id); saveConsultas(); }
+    function renderConsultas() { if (!appointmentsListDiv) return; if (!consultas.length) { appointmentsListDiv.innerHTML = '<div>📅 Nenhum lembrete.</div>'; return; } appointmentsListDiv.innerHTML = consultas.map(c => `<div class="appointment-item"><div><strong>📌 ${c.desc}</strong><br/>🗓️ ${c.data} às ${c.hora}</div><button class="delete-app" data-id="${c.id}">❌</button></div>`).join(""); document.querySelectorAll(".delete-app").forEach(btn => btn.addEventListener("click", (e) => deleteConsulta(Number(btn.dataset.id)))); }
+    function loadSuggestions() { const s = localStorage.getItem("babyNameSuggestions"); suggestions = s ? JSON.parse(s) : ["💖 Sofia", "💙 Miguel", "🌸 Luna"]; renderSuggestions(); }
+    function saveSuggestions() { localStorage.setItem("babyNameSuggestions", JSON.stringify(suggestions)); renderSuggestions(); }
+    function addSuggestion(name) { if (!name.trim()) return false; suggestions.push(name.trim()); saveSuggestions(); return true; }
+    function deleteSuggestion(idx) { suggestions.splice(idx, 1); saveSuggestions(); }
+    function renderSuggestions() { if (!suggestionsListDiv) return; if (!suggestions.length) { suggestionsListDiv.innerHTML = '<div>✨ Adicione nomes ✨</div>'; return; } suggestionsListDiv.innerHTML = suggestions.map((s, i) => `<div class="suggestion-item"><span>🌸 ${s}</span><button class="delete-suggestion" data-idx="${i}">🗑️</button></div>`).join(""); document.querySelectorAll(".delete-suggestion").forEach(btn => btn.addEventListener("click", (e) => deleteSuggestion(Number(btn.dataset.idx)))); }
+    function saveChosenName(name) { if (!name.trim()) return false; chosenBabyName = name.trim(); localStorage.setItem("chosenBabyName", chosenBabyName); updateChosenDisplay(); sendNotification("💖 Nome escolhido", `${chosenBabyName}!`); return true; }
+    function updateChosenDisplay() { document.getElementById("chosenNameDisplay").innerHTML = chosenBabyName ? `💝 Nome: <strong>${chosenBabyName}</strong>` : "💕 Nenhum nome escolhido."; }
+    function loadDiary() { const d = localStorage.getItem("pregnancyDiary"); diaryEntries = d ? JSON.parse(d) : []; renderDiary(); }
+    function saveDiary() { localStorage.setItem("pregnancyDiary", JSON.stringify(diaryEntries)); renderDiary(); }
+    function addDiaryEntry(text) { if (!text.trim()) return false; const today = new Date().toLocaleDateString('pt-BR'); diaryEntries.unshift({ date: today, text: text.trim() }); if (diaryEntries.length > 20) diaryEntries.pop(); saveDiary(); return true; }
+    function deleteDiaryEntry(idx) { diaryEntries.splice(idx, 1); saveDiary(); }
+    function renderDiary() { if (!diaryEntriesDiv) return; if (!diaryEntries.length) { diaryEntriesDiv.innerHTML = '<div>📖 Nenhum registro.</div>'; return; } diaryEntriesDiv.innerHTML = diaryEntries.map((e, i) => `<div class="diary-item"><div><strong>📅 ${e.date}</strong><br/>${e.text}</div><button class="delete-diary" data-idx="${i}">❌</button></div>`).join(""); document.querySelectorAll(".delete-diary").forEach(btn => btn.addEventListener("click", (e) => deleteDiaryEntry(Number(btn.dataset.idx)))); }
+    function initVoiceDiary() { if (!('webkitSpeechRecognition' in window)) return false; const SpeechRecognition = window.webkitSpeechRecognition; recognitionDiary = new SpeechRecognition(); recognitionDiary.lang = 'pt-BR'; recognitionDiary.onstart = () => { isDiaryRecording = true; document.getElementById("voiceDiaryBtn").classList.add("recording"); document.getElementById("diaryStatus").innerHTML = "🎙️ Ouvindo..."; }; recognitionDiary.onend = () => { isDiaryRecording = false; document.getElementById("voiceDiaryBtn").classList.remove("recording"); }; recognitionDiary.onresult = (e) => { document.getElementById("diaryText").value = e.results[0][0].transcript; document.getElementById("diaryStatus").innerHTML = "✅ Texto adicionado!"; }; return true; }
+    function startVoiceDiary() { if (recognitionDiary && !isDiaryRecording) recognitionDiary.start(); else if(!recognitionDiary && initVoiceDiary()) recognitionDiary.start(); }
+    function initVoiceSymptom() { if (!('webkitSpeechRecognition' in window)) return false; const SpeechRecognition = window.webkitSpeechRecognition; recognitionSymptom = new SpeechRecognition(); recognitionSymptom.lang = 'pt-BR'; recognitionSymptom.onstart = () => { isSymptomRecording = true; document.getElementById("voiceSymptomBtn").classList.add("recording"); }; recognitionSymptom.onend = () => { isSymptomRecording = false; document.getElementById("voiceSymptomBtn").classList.remove("recording"); }; recognitionSymptom.onresult = (e) => { const q = e.results[0][0].transcript; document.getElementById("symptomQuestion").value = q; processSymptomQuestion(q); }; return true; }
+    function startVoiceSymptom() { if (recognitionSymptom && !isSymptomRecording) recognitionSymptom.start(); else if(!recognitionSymptom && initVoiceSymptom()) recognitionSymptom.start(); }
+    function processSymptomQuestion(question) { if (!question.trim()) return; const q = question.toLowerCase(); let answer = ""; if (q.includes("dor nas costas")) answer = "🔍 Dor lombar comum. Alongamentos, calor local."; else if (q.includes("enjoo")) answer = "🔍 Náuseas comuns. Comer biscoito água e sal, gengibre."; else if (q.includes("dor de cabeça")) answer = "🔍 Dores leves comuns. Se intensa com alteração visual, pode ser pré-eclâmpsia."; else answer = "🔍 Consulte seu obstetra. Informação geral baseada em diretrizes médicas."; document.getElementById("symptomAnswer").innerHTML = `💬 "${question}"<br><br>📚 ${answer}<br><br>⚠️ Informação educativa.`; }
+    function updateGenderUI() { const saved = localStorage.getItem("babyGender"); if(saved) { babyGender = saved; document.getElementById("genderDisplay").innerHTML = `💞 Sexo: ${babyGender==="menina"?"Menina":babyGender==="menino"?"Menino":"Surpresa"}`; document.querySelectorAll(".gender-option").forEach(opt => { if(opt.dataset.gender === babyGender) opt.classList.add("selected"); else opt.classList.remove("selected"); }); updateBackgroundByGender(); } else startFloatingAnimation("surpresa"); }
+    function saveGender() { const selected = document.querySelector(".gender-option.selected"); if(!selected) return; babyGender = selected.dataset.gender; localStorage.setItem("babyGender", babyGender); updateGenderUI(); sendNotification("Sexo salvo", "Fundo animado!"); calcularSemanas(); }
+    function calcularSemanas() { const dum = document.getElementById("dum").value; const mom = document.getElementById("momName").value.trim(); if(!dum) return alert("Informe a DUM"); if(mom) localStorage.setItem("momName", mom); const dataDum = new Date(dum), hoje = new Date(); let dias = Math.floor((hoje - dataDum) / (86400000)); if(dias<0) { document.getElementById("resultado").innerHTML = "Data futura?"; return; } let semanas = Math.floor(dias/7), diasRest = dias%7; document.getElementById("resultado").innerHTML = `🤰 ${mom || "Mamãe"}, ${semanas} semanas e ${diasRest} dias.`; let msg = ""; if(semanas<=12) msg = "🌸 1º trimestre: muito amor!"; else if(semanas<=28) msg = "🍼 Bebê se mexe muito!"; else if(semanas<=36) msg = "💪 Reta final!"; else msg = "🎉 Bebê pode nascer!"; if(chosenBabyName) msg += ` 🌟 ${chosenBabyName}`; document.getElementById("interactiveMessage").innerHTML = msg; updateBabyEvolution(semanas); atualizarDieta(semanas); return semanas; }
+    const weeksData = [{ weekNum:8, title:"Semana 8 🌱", description:"Coraçãozinho bate!", reminder:"✅ Primeira consulta", img:"https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1000" },{ weekNum:12, title:"Semana 12 🩺", description:"Movimenta braços", reminder:"🩺 Ultrassom", img:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1000" },{ weekNum:20, title:"Semana 20 💓", description:"Escuta sons", reminder:"❤️ Morfológico", img:"https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1000" },{ weekNum:28, title:"Semana 28 🤰", description:"Movimentos fortes", reminder:"👶 Bolsa maternidade", img:"https://images.unsplash.com/photo-1519345182560-3f2917c472ef?q=80&w=1000" },{ weekNum:38, title:"Semana 38 🎀", description:"Pronto para nascer", reminder:"🏥 Maternidade", img:"https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=1000" }];
+    function renderCalendar() { document.getElementById("weekCalendar").innerHTML = weeksData.map(w => `<div class="week-card"><img src="${w.img}"><div class="week-content"><h3>${w.title}</h3><p>${w.description}</p><div class="reminder">📌 ${w.reminder}</div></div></div>`).join(""); }
+    function init() {
+        renderCalendar(); loadConsultas(); loadSuggestions(); loadDiary(); updateGenderUI(); updateChosenDisplay();
+        const savedName = localStorage.getItem("momName"); if(savedName) document.getElementById("momName").value = savedName;
+        const savedDum = localStorage.getItem("lastDum"); if(savedDum) document.getElementById("dum").value = savedDum;
+        document.getElementById("calcButton").onclick = () => { const dum = document.getElementById("dum").value; if(dum) localStorage.setItem("lastDum", dum); calcularSemanas(); };
+        document.getElementById("saveGenderBtn").onclick = saveGender;
+        document.getElementById("addSuggestionBtn").onclick = () => { addSuggestion(document.getElementById("newSuggestionInput").value); document.getElementById("newSuggestionInput").value = ""; };
+        document.getElementById("saveChosenNameBtn").onclick = () => { saveChosenName(document.getElementById("chosenNameInput").value); document.getElementById("chosenNameInput").value = ""; };
+        document.getElementById("saveDiaryBtn").onclick = () => { addDiaryEntry(document.getElementById("diaryText").value); document.getElementById("diaryText").value = ""; };
+        document.getElementById("askSymptomBtn").onclick = () => processSymptomQuestion(document.getElementById("symptomQuestion").value);
+        document.getElementById("addConsultaBtn").onclick = () => { addConsulta(document.getElementById("consultaDesc").value, document.getElementById("consultaData").value, document.getElementById("consultaHora").value); document.getElementById("consultaDesc").value = ""; document.getElementById("consultaData").value = ""; };
+        document.getElementById("testNotifyBtn").onclick = () => sendNotification("Teste", "Notificações ativas!");
+        document.querySelectorAll(".gender-option").forEach(opt => opt.onclick = function() { document.querySelectorAll(".gender-option").forEach(o=>o.classList.remove("selected")); this.classList.add("selected"); });
+        initVoiceDiary(); initVoiceSymptom();
+        document.getElementById("voiceDiaryBtn").onclick = startVoiceDiary;
+        document.getElementById("voiceSymptomBtn").onclick = startVoiceSymptom;
+        requestNotificationPermission();
+        if(document.getElementById("dum").value) calcularSemanas(); else { updateBabyEvolution(8); atualizarDieta(8); }
+    }
+    init();
+</script>
+</body>
+</html>
